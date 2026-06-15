@@ -1,0 +1,22 @@
+.reviews-section {
+  background-color: var(--bg-charcoal);
+  border-top: 1px solid var(--border-color);
+}
+
+.reviews-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}

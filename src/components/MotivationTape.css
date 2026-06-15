@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════
+   Motivation Tape — Gym Rope + Red Cards
+   ═══════════════════════════════════════════ */
+
+/* Wrapper sits below navbar, generous height so nothing clips */
+.tape-wrapper {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  padding-top: 10px;
+  overflow: hidden;
+  z-index: 900;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+/* Track holds 2 identical copies for seamless loop */
+.tape-track {
+  display: flex;
+  width: max-content;
+  animation: tape-scroll 50s linear infinite;
+}
+
+/* Each inner copy: positioned so the rope + cards share the same space */
+.tape-inner {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 10px 50px 10px 0;    /* vertical breathing room + gap at seam */
+  position: relative;
+}
+
+/* ── The Rope ── */
+.tape-rope {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  transform: translateY(-50%);
+  z-index: 0;                   /* behind cards */
+
+  /* dark woven-rope look */
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #1a1a1a 0px,
+      #2a2a2a 3px,
+      #111111 6px
+    );
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #0a0a0a;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ── Cards ── */
+.tape-card {
+  position: relative;
+  z-index: 1;                   /* above rope */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #ff2d55 0%, #cc0033 100%);
+  color: #ffffff;
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-heading, 'Inter', sans-serif);
+  font-weight: 900;
+  font-size: clamp(0.75rem, 1.6vw, 0.92rem);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  border-radius: 6px;
+  box-shadow:
+    0 0 14px rgba(255, 45, 85, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+
+  /* Slight alternating tilt for premium feel */
+  transform: rotate(calc((var(--i, 0) - 3) * 0.6deg));
+  transition: transform 0.2s ease;
+}
+
+/* Knot marks — small circles on left & right edge of each card */
+.tape-card::before,
+.tape-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 1.5px solid #333;
+  transform: translateY(-50%);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+}
+
+.tape-card::before {
+  left: -4px;
+}
+
+.tape-card::after {
+  right: -4px;
+}
+
+/* ── Seamless scroll ── */
+@keyframes tape-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Mobile adjustments ── */
+@media (max-width: 480px) {
+  .tape-wrapper {
+    top: 75px;
+    height: 65px;
+    padding-top: 8px;
+  }
+
+  .tape-inner {
+    gap: 35px;
+    padding-right: 35px;
+  }
+
+  .tape-card {
+    padding: 0.4rem 1.1rem;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+  }
+
+  .tape-rope {
+    height: 5px;
+  }
+
+  .tape-card::before,
+  .tape-card::after {
+    width: 6px;
+    height: 6px;
+  }
+
+  .tape-card::before { left: -3px; }
+  .tape-card::after  { right: -3px; }
+}
+
+[data-theme='light'] .tape-rope {
+  background: repeating-linear-gradient(90deg, #d1d5db 0px, #e5e7eb 3px, #d1d5db 6px);
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #9ca3af;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='light'] .tape-card::before,
+[data-theme='light'] .tape-card::after {
+  background: #d1d5db;
+  border-color: #9ca3af;
+}
